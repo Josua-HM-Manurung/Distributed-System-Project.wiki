@@ -19,7 +19,6 @@ curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt install nodejs -y
 sudo npm install -g pm2
 
-# Verifikasi
 node --version
 pm2 --version
 ```
@@ -55,15 +54,12 @@ cp ticket-service/.env.example ticket-service/.env
 cp payment-service/.env.example payment-service/.env
 ```
 
-Edit setiap `.env` dan sesuaikan:
-
+Edit setiap `.env`:
 ```bash
 nano user-service/.env
 ```
 
-Ganti:
-- `HOST` → IP VM MongoDB (contoh: `172.26.120.18`)
-- `PASSWORD` → password database masing-masing service
+Ganti `HOST` dengan IP VM MongoDB dan `PASSWORD` dengan password database.
 
 ---
 
@@ -74,8 +70,6 @@ pm2 start user-service/index.js --name user-service
 pm2 start booking-service/index.js --name booking-service
 pm2 start ticket-service/index.js --name ticket-service
 pm2 start payment-service/index.js --name payment-service
-
-# Simpan konfigurasi PM2
 pm2 save
 pm2 startup
 ```
@@ -86,18 +80,7 @@ pm2 startup
 
 ```bash
 pm2 list
-```
-
-Output yang diharapkan:
-```
-┌────┬──────────────────┬─────────┬───────────┐
-│ id │ name             │ mode    │ status    │
-├────┼──────────────────┼─────────┼───────────┤
-│ 0  │ user-service     │ fork    │ online    │
-│ 1  │ booking-service  │ fork    │ online    │
-│ 2  │ ticket-service   │ fork    │ online    │
-│ 3  │ payment-service  │ fork    │ online    │
-└────┴──────────────────┴─────────┴───────────┘
+pm2 logs
 ```
 
 ---
@@ -105,10 +88,9 @@ Output yang diharapkan:
 ## 7. Perintah PM2 yang Berguna
 
 ```bash
-pm2 list                    # lihat semua service
-pm2 logs                    # lihat log semua service
-pm2 logs user-service       # lihat log service tertentu
-pm2 restart all             # restart semua service
-pm2 stop all                # stop semua service
-pm2 monit                   # dashboard CPU & memory real-time
+pm2 list              # lihat semua service
+pm2 logs              # lihat semua log
+pm2 restart all       # restart semua
+pm2 stop all          # stop semua
+pm2 monit             # dashboard monitoring
 ```
