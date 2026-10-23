@@ -26,7 +26,6 @@ cd Distributed-System-Project
 sudo docker run -d --name kong \
   -e KONG_DATABASE=off \
   -e KONG_DECLARATIVE_CONFIG=/kong/kong.yml \
-  -e KONG_PROXY_ACCESS_LOG=/dev/stdout \
   -e KONG_ADMIN_LISTEN=0.0.0.0:8001 \
   -v $(pwd)/kong.yml:/kong/kong.yml \
   -p 8000:8000 \
@@ -36,24 +35,19 @@ sudo docker run -d --name kong \
 
 ---
 
-## 3. Verifikasi Kong Berjalan
+## 3. Verifikasi
 
 ```bash
-# Cek status Kong
 curl http://localhost:8001/status
-
-# Test routing ke setiap service
 curl http://localhost:8000/api/users
 curl http://localhost:8000/api/tickets
-curl http://localhost:8000/api/bookings
-curl http://localhost:8000/api/payments
 ```
 
 ---
 
 ## 4. Tabel Routing
 
-| Route | Diteruskan ke | Port |
+| Route | Service | Port |
 |---|---|---|
 | `/api/users` | user-service | 3001 |
 | `/api/tickets` | ticket-service | 3003 |
@@ -66,5 +60,5 @@ curl http://localhost:8000/api/payments
 
 ```bash
 sudo docker restart kong
-sudo docker logs kong  # lihat log
+sudo docker logs kong
 ```
