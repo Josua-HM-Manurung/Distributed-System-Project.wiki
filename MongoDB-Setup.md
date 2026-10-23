@@ -19,10 +19,6 @@ sudo apt update
 sudo apt install docker.io docker-compose -y
 sudo systemctl enable docker
 sudo systemctl start docker
-
-# Verifikasi
-docker --version
-docker-compose --version
 ```
 
 ---
@@ -40,21 +36,7 @@ cd Distributed-System-Project/mongodb
 
 ```bash
 sudo docker-compose up -d
-```
-
-Verifikasi semua container berjalan:
-
-```bash
 sudo docker ps
-```
-
-Output yang diharapkan:
-
-```
-NAMES    PORTS                      STATUS
-mongo1   0.0.0.0:27017->27017/tcp   Up
-mongo2   0.0.0.0:27018->27017/tcp   Up
-mongo3   0.0.0.0:27019->27017/tcp   Up
 ```
 
 ---
@@ -76,7 +58,7 @@ rs.initiate({
 
 ---
 
-## 5. Verifikasi Replica Set
+## 5. Verifikasi
 
 ```bash
 sudo docker exec -it mongo1 mongosh -u admin -p adminpassword \
@@ -89,31 +71,13 @@ sudo docker exec -it mongo1 mongosh -u admin -p adminpassword \
   })"
 ```
 
-Output yang diharapkan:
-```
-Host   : mongo1:27017
-State  : PRIMARY
----
-Host   : mongo2:27017
-State  : SECONDARY
----
-Host   : mongo3:27017
-State  : SECONDARY
-```
-
 ---
 
 ## 6. Tambahkan /etc/hosts di VM Microservice
 
-Karena replica set menggunakan nama container, jalankan perintah ini di **VM Microservice**:
-
 ```bash
 echo "IP_VM_MONGODB mongo1 mongo2 mongo3" | sudo tee -a /etc/hosts
-
-# Verifikasi
 ping -c 2 mongo1
-ping -c 2 mongo2
-ping -c 2 mongo3
 ```
 
 ---
@@ -121,14 +85,13 @@ ping -c 2 mongo3
 ## 7. Testing Failover
 
 ```bash
-# Matikan primary (mongo1)
+# Matikan primary
 sudo docker stop mongo1
 
-# Cek primary baru otomatis pindah ke mongo2
+# Cek primary baru
 sudo docker exec -it mongo2 mongosh -u admin -p adminpassword \
   --authenticationDatabase admin --eval "rs.isMaster().primary"
 
-# Hidupkan kembali mongo1
+# Hidupkan kembali
 sudo docker start mongo1
-# mongo1 otomatis kembali jadi primary karena priority tertinggi (3)
 ```
