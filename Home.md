@@ -2,7 +2,7 @@
 
 # Main Menu
 
-* [[MongoDB Replica Set Setup|01-MongoDB-Setup]]
-* [[Microservice Setup|02-Microservice-Setup]]
-* [[HAProxy Load Balancer Setup|03-HAProxy-Setup]]
-* [[Kong API Gateway Setup|04-Kong-Setup]]
+* [[MongoDB Replica Set Setup|MongoDB-Setup]]
+* [[Microservice Setup|Microservice-Setup]]
+* [[HAProxy Load Balancer Setup|HAProxy-Setup]]
+* [[Kong API Gateway Setup|Kong-Setup]]
